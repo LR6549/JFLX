@@ -9,12 +9,13 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3/JFLX_SDL3_CONFIG.hpp>
+#include <color/color.hpp>
 
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-namespace JFLX::SDL3 {
+namespace JFLX {
 
     /**
      * @brief Controls which point of the texture is placed at (x, y).
@@ -58,9 +59,9 @@ namespace JFLX::SDL3 {
         SDL_Renderer* renderer = nullptr;
 
         /// The renderer actually used: the per-instance override when one was
-        /// given, otherwise JFLX::SDL3::CONFIG::g_renderer.
+        /// given, otherwise JFLX::config::g_renderer.
         [[nodiscard]] SDL_Renderer* activeRenderer() const noexcept {
-            return renderer ? renderer : CONFIG::g_renderer;
+            return renderer ? renderer : config::g_renderer;
         }
 
         /// Flat list of loaded textures. The position in this vector is the "layer index".
@@ -73,7 +74,7 @@ namespace JFLX::SDL3 {
 
     public:
         /// Default constructor – draws with the globally configured renderer
-        /// (JFLX::SDL3::CONFIG) unless one is assigned via setRenderer().
+        /// (JFLX::config) unless one is assigned via setRenderer().
         TextureHandler() = default;
 
         /// Preferred constructor: immediately binds a valid renderer, which
@@ -195,7 +196,8 @@ namespace JFLX::SDL3 {
          * @param rotation  Clockwise rotation in degrees around the anchor point.
          * @param flip      SDL_FLIP_NONE / SDL_FLIP_HORIZONTAL / SDL_FLIP_VERTICAL.
          * @param color     Colour & alpha modulation applied before rendering
-         *                  (white + full alpha = no modulation).
+         *                  as JFLX::Color (white + full alpha = no modulation;
+         *                  an SDL_Color converts implicitly).
          * @return true on success, false if the layer is invalid or rendering fails.
          */
         bool renderTexture(int layer,
@@ -205,7 +207,7 @@ namespace JFLX::SDL3 {
                            float scaleY         = 1.f,
                            double rotation      = 0.0,
                            SDL_FlipMode flip    = SDL_FLIP_NONE,
-                           SDL_Color color      = {255, 255, 255, 255}) const;
+                           Color color          = {255, 255, 255, 255}) const;
 
         /**
          * @brief Renders the texture identified by name (convenience overload).
@@ -223,7 +225,7 @@ namespace JFLX::SDL3 {
                            float scaleY         = 1.f,
                            double rotation      = 0.0,
                            SDL_FlipMode flip    = SDL_FLIP_NONE,
-                           SDL_Color color      = {255, 255, 255, 255}) const;
+                           Color color          = {255, 255, 255, 255}) const;
 
         /**
          * @brief Destroys all loaded textures and clears the internal containers.

@@ -8,12 +8,13 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <SDL3/JFLX_SDL3_CONFIG.hpp>
+#include <color/color.hpp>
 
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-namespace JFLX::SDL3 {
+namespace JFLX {
 
     /**
      * @brief A utility class for rendering TrueType fonts via SDL3_ttf.
@@ -44,7 +45,7 @@ namespace JFLX::SDL3 {
             SDL_Renderer* renderer = nullptr;
             TTF_Font* font = nullptr;
             int size = 0;
-            SDL_Color color {0, 0, 0, 255};
+            Color color {0, 0, 0, 255};
             bool outline = false;
             std::string text;
 
@@ -69,7 +70,7 @@ namespace JFLX::SDL3 {
         };
 
         /// The renderer used by default when no explicit renderer is passed to
-        /// drawText(). nullptr means "use JFLX::SDL3::CONFIG::g_renderer".
+        /// drawText(). nullptr means "use JFLX::config::g_renderer".
         SDL_Renderer* defaultRenderer = nullptr;
 
         /// Ordered list of loaded fonts. The position in this vector is the numeric index.
@@ -87,7 +88,7 @@ namespace JFLX::SDL3 {
 
         /**
          * @brief Default constructor. No per-instance renderer is set; drawing
-         *        uses the globally configured renderer (JFLX::SDL3::CONFIG).
+         *        uses the globally configured renderer (JFLX::config).
          *        Call setDefaultRenderer() to use a different one.
          */
         TextRenderer();
@@ -112,7 +113,7 @@ namespace JFLX::SDL3 {
          *
          * @param renderer The SDL_Renderer* to use as the default. Pass nullptr
          *                 to fall back to the globally configured renderer
-         *                 (JFLX::SDL3::CONFIG::g_renderer).
+         *                 (JFLX::config::g_renderer).
          */
         void setDefaultRenderer(SDL_Renderer* renderer);
 
@@ -212,7 +213,9 @@ namespace JFLX::SDL3 {
          * @param x           Horizontal anchor position in screen/renderer coordinates.
          * @param y           Vertical position of the top edge of the text.
          * @param font        Pointer to the TTF_Font to use.
-         * @param color       RGBA fill colour of the text (default: opaque black).
+         * @param color       RGBA fill colour of the text as JFLX::Color
+         *                    (default: opaque black). An SDL_Color converts
+         *                    implicitly.
          * @param orientation Horizontal anchor mode relative to @p x:
          *                      -1 → right-aligned  (text ends   at x)
          *                       0 → centred         (text centred on x)
@@ -223,7 +226,7 @@ namespace JFLX::SDL3 {
          */
         void drawText(const std::string &text, float fontSize, float x, float y,
                       TTF_Font* font,
-                      SDL_Color color = {0, 0, 0, 255},
+                      Color color = {0, 0, 0, 255},
                       int orientation = 1,
                       bool outline = false,
                       SDL_Renderer *rRenderer = nullptr) const;
@@ -235,7 +238,7 @@ namespace JFLX::SDL3 {
          */
         void drawText(const std::string &text, float fontSize, float x, float y,
                       int fontIndex_,
-                      SDL_Color color = {0, 0, 0, 255},
+                      Color color = {0, 0, 0, 255},
                       int orientation = 1,
                       bool outline = false,
                       SDL_Renderer *rRenderer = nullptr) const;
@@ -247,7 +250,7 @@ namespace JFLX::SDL3 {
          */
         void drawText(const std::string &text, float fontSize, float x, float y,
                       const std::string &fontName,
-                      SDL_Color color = {0, 0, 0, 255},
+                      Color color = {0, 0, 0, 255},
                       int orientation = 1,
                       bool outline = false,
                       SDL_Renderer *rRenderer = nullptr) const;
